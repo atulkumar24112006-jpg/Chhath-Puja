@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>छठ महापर्व — आस्था का महापर्व</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Baloo+2:wght@400;500;600;700;800&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dusk:#17264a;
+    --dusk-2:#0e1a35;
+    --sunrise:#e8720c;
+    --marigold:#f4a93b;
+    --river:#2f6b62;
+    --cream:#fdf6e9;
+    --vermilion:#b23a2e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--dusk-2);
+    font-family:'Mukta',sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Yatra One',cursive;
+    font-weight:400;
+  }
+  .eyebrow{
+    font-family:'Baloo 2',cursive;
+    font-weight:600;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    font-size:.78rem;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    background:linear-gradient(180deg,var(--dusk) 0%, var(--dusk) 38%, #234a63 55%, var(--river) 72%, #204f47 100%);
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:var(--cream);
+  }
+  .stars{
+    position:absolute; inset:0 0 60% 0;
+  }
+  .stars span{
+    position:absolute;
+    width:2px;height:2px;
+    background:rgba(253,246,233,.7);
+    border-radius:50%;
+    animation:twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle{ 50%{opacity:.15;} }
+
+  .sun{
+    position:absolute;
+    left:50%;
+    top:58%;
+    width:180px;height:180px;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #ffe1a8, var(--marigold) 45%, var(--sunrise) 78%, #c85a12 100%);
+    box-shadow:0 0 90px 20px rgba(232,114,12,.55);
+    animation:rise 5s ease-out forwards;
+  }
+  @keyframes rise{
+    from{ top:78%; opacity:0; }
+    to{ top:46%; opacity:1; }
+  }
+  .water-line{
+    position:absolute;
+    left:0; right:0; top:58%;
+    height:1px;
+    background:rgba(253,246,233,.25);
+  }
+  .reflection{
+    position:absolute;
+    left:50%; top:58%;
+    width:180px; height:120px;
+    transform:translate(-50%,0) scaleY(-1);
+    background:radial-gradient(circle at 35% 30%, rgba(255,225,168,.5), rgba(244,169,59,.35) 45%, rgba(232,114,12,.2) 78%, transparent 100%);
+    filter:blur(2px);
+    opacity:.7;
+  }
+  .diyas{ position:absolute; left:0; right:0; top:60%; height:20%; }
+  .diya{
+    position:absolute; bottom:0;
+    font-size:1.4rem;
+    animation:bob 4s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+
+  .hero-content{ position:relative; z-index:2; padding:0 1.5rem; }
+  .hero .eyebrow{ color:var(--marigold); }
+  .hero h1{
+    font-size:clamp(2.6rem,8vw,5rem);
+    line-height:1.1;
+    margin:.6rem 0 .8rem;
+    text-shadow:0 4px 30px rgba(0,0,0,.35);
+  }
+  .hero p.sub{
+    font-size:clamp(1rem,2.4vw,1.25rem);
+    color:#f1e6d0;
+    max-width:38ch;
+    margin:0 auto;
+  }
+  .scroll-cue{
+    position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+    color:var(--cream); font-size:.8rem; letter-spacing:.15em;
+    opacity:.7;
+  }
+  .name-badge{
+    position:absolute;
+    top:1.4rem; right:1.4rem;
+    z-index:3;
+    display:flex; flex-direction:column; align-items:flex-end;
+    padding:.55rem 1.1rem;
+    background:rgba(23,38,74,.45);
+    backdrop-filter:blur(6px);
+    border:1px solid rgba(244,169,59,.5);
+    border-radius:999px;
+    box-shadow:0 8px 24px -8px rgba(0,0,0,.5);
+  }
+  .name-badge .label{
+    font-family:'Baloo 2',cursive; font-weight:600;
+    font-size:.62rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--marigold);
+  }
+  .name-badge .name{
+    font-family:'Baloo 2',cursive; font-weight:700;
+    font-size:1rem; letter-spacing:.02em;
+    color:var(--cream);
+  }
+  @media (max-width:520px){
+    .name-badge{ top:1rem; right:1rem; padding:.45rem .9rem; }
+    .name-badge .name{ font-size:.85rem; }
+  }
+
+  /* ---------- MAIYA MEDALLION (original folk-art style illustration) ---------- */
+  .maiya-frame{
+    position:relative;
+    width:clamp(200px,42vw,280px);
+    aspect-ratio:1/1;
+    margin:0 auto 1.4rem;
+    animation:glow-pulse 4.5s ease-in-out infinite;
+  }
+  @keyframes glow-pulse{
+    0%,100%{ filter:drop-shadow(0 0 25px rgba(244,169,59,.45)); }
+    50%{ filter:drop-shadow(0 0 45px rgba(244,169,59,.75)); }
+  }
+  .maiya-frame svg{ width:100%; height:100%; display:block; }
+  .maiya-frame .ring-outer{ animation:spin-slow 60s linear infinite; transform-origin:center; }
+  @keyframes spin-slow{ to{ transform:rotate(360deg); } }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:5rem 1.5rem; max-width:980px; margin:0 auto; }
+  .section-head{ text-align:center; margin-bottom:3rem; }
+  .section-head .eyebrow{ color:var(--vermilion); }
+  .section-head h2{ font-size:clamp(2rem,5vw,2.8rem); color:var(--dusk); margin-top:.4rem; }
+  .section-head p{ color:#5b5347; max-width:56ch; margin:.8rem auto 0; }
+
+  /* about */
+  .about-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:center;
+  }
+  .about-card{
+    background:linear-gradient(160deg,#fff,#fbeed6);
+    border:1px solid #eddcb8;
+    border-radius:18px;
+    padding:2rem;
+    box-shadow:0 20px 40px -25px rgba(23,38,74,.35);
+  }
+  .about-card p{ line-height:1.8; color:#4a4335; }
+  .about-card p+p{ margin-top:1rem; }
+
+  /* rituals timeline - numbered because these are 4 sequential days */
+  .timeline{
+    display:flex; flex-direction:column; gap:1.4rem;
+  }
+  .ritual{
+    display:grid; grid-template-columns:70px 1fr; gap:1.2rem;
+    background:#fff;
+    border-left:4px solid var(--sunrise);
+    border-radius:12px;
+    padding:1.4rem 1.6rem;
+    box-shadow:0 12px 30px -22px rgba(23,38,74,.4);
+  }
+  .ritual .day{
+    font-family:'Baloo 2',cursive; font-weight:800;
+    color:var(--sunrise); font-size:1.6rem; line-height:1;
+  }
+  .ritual .day small{ display:block; font-size:.65rem; font-weight:600; color:#a9793f; letter-spacing:.08em; margin-top:.3rem;}
+  .ritual h3{ font-family:'Baloo 2',cursive; font-size:1.15rem; color:var(--dusk); margin-bottom:.3rem; }
+  .ritual p{ color:#5b5347; font-size:.95rem; line-height:1.6; }
+
+  /* song section */
+  .song-section{
+    background:var(--dusk);
+    border-radius:24px;
+    padding:3.5rem 1.5rem;
+    color:var(--cream);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .song-section::before{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 50% 0%, rgba(244,169,59,.18), transparent 60%);
+  }
+  .song-section .eyebrow{ color:var(--marigold); }
+  .song-section h2{ font-size:clamp(2rem,5vw,2.6rem); margin:.4rem 0 .5rem; }
+  .song-section p{ color:#e6dcc7; max-width:50ch; margin:0 auto 2rem; }
+  .player-wrap{
+    position:relative; z-index:1;
+    max-width:640px; margin:0 auto;
+    border-radius:16px; overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
+    border:1px solid rgba(244,169,59,.25);
+  }
+  .player-wrap iframe{ width:100%; aspect-ratio:16/9; display:block; border:0; }
+  .thumb-card{
+    display:block; position:relative; cursor:pointer;
+    text-decoration:none;
+  }
+  .thumb-card img{
+    width:100%; aspect-ratio:16/9; object-fit:cover; display:block;
+    filter:brightness(.75);
+    transition:filter .25s ease;
+  }
+  .thumb-card:hover img{ filter:brightness(.9); }
+  .thumb-card .play-btn{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:76px; height:76px;
+    background:rgba(232,114,12,.92);
+    color:#fff;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.6rem;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+    transition:transform .25s ease;
+  }
+  .thumb-card:hover .play-btn{ transform:translate(-50%,-50%) scale(1.08); }
+  .play-card{
+    max-width:640px; margin:0 auto;
+    display:flex; align-items:center; gap:1.4rem;
+    background:linear-gradient(135deg, rgba(244,169,59,.14), rgba(232,114,12,.1));
+    border:1px solid rgba(244,169,59,.35);
+    border-radius:18px;
+    padding:1.6rem 2rem;
+    text-decoration:none;
+    box-shadow:0 20px 45px -20px rgba(0,0,0,.5);
+    transition:transform .25s ease, background .25s ease;
+  }
+  .play-card:hover{ transform:translateY(-3px); background:linear-gradient(135deg, rgba(244,169,59,.22), rgba(232,114,12,.16)); }
+  .play-card .play-btn{
+    flex:0 0 auto;
+    width:64px; height:64px;
+    background:var(--sunrise);
+    color:#fff;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.4rem;
+    box-shadow:0 10px 24px rgba(232,114,12,.5);
+  }
+  .play-card .play-text{ text-align:left; display:flex; flex-direction:column; gap:.25rem; }
+  .play-card .play-text strong{ font-family:'Baloo 2',cursive; font-size:1.2rem; color:var(--cream); }
+  .play-card .play-text small{ color:#d8cbaf; font-size:.82rem; }
+  .song-note{
+    margin-top:1.2rem; font-size:.85rem; color:#c9bfa6;
+  }
+  .songs-grid{
+    position:relative; z-index:1;
+    max-width:880px; margin:2.4rem auto 0;
+    display:grid; grid-template-columns:repeat(2,1fr); gap:1.1rem;
+    text-align:left;
+  }
+  .song-card{
+    display:flex; align-items:center; gap:.9rem;
+    background:rgba(253,246,233,.06);
+    border:1px solid rgba(244,169,59,.25);
+    border-radius:14px;
+    padding:.7rem .9rem;
+    text-decoration:none;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .song-card:hover{ background:rgba(244,169,59,.14); transform:translateY(-2px); }
+  .song-card img{
+    width:64px; height:64px; object-fit:cover; border-radius:10px; flex:0 0 auto;
+  }
+  .song-card .song-info{ display:flex; flex-direction:column; gap:.15rem; min-width:0; }
+  .song-card .song-info strong{
+    font-family:'Baloo 2',cursive; font-size:.92rem; color:var(--cream);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .song-card .song-info span{ font-size:.76rem; color:#c9bfa6; }
+  @media (max-width:560px){
+    .songs-grid{ grid-template-columns:1fr; }
+  }
+
+  /* prasad */
+  .prasad-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;
+  }
+  .prasad-card{
+    text-align:center; padding:2rem 1rem;
+    background:#fff; border-radius:16px;
+    box-shadow:0 12px 30px -22px rgba(23,38,74,.4);
+  }
+  .prasad-card .glyph{ font-size:2.4rem; }
+  .prasad-card h3{ font-family:'Baloo 2',cursive; font-size:1.05rem; color:var(--dusk); margin:.6rem 0 .3rem; }
+  .prasad-card p{ font-size:.88rem; color:#5b5347; line-height:1.6; }
+
+  footer{
+    background:var(--dusk-2);
+    color:#c9bfa6;
+    text-align:center;
+    padding:3rem 1.5rem;
+    font-size:.9rem;
+  }
+  footer .display{ color:var(--marigold); font-size:1.4rem; display:block; margin-bottom:.5rem; }
+
+  @media (max-width:720px){
+    .about-grid{ grid-template-columns:1fr; }
+    .prasad-grid{ grid-template-columns:1fr; }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .sun{ animation:none; top:46%; opacity:1; }
+    .diya{ animation:none; }
+    .stars span{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="name-badge">
+    <span class="label">Presented by</span>
+    <span class="name">Atul Gupta</span>
+  </div>
+  <div class="stars" id="stars"></div>
+  <div class="water-line"></div>
+  <div class="reflection"></div>
+  <div class="sun"></div>
+  <div class="diyas" id="diyas"></div>
+  <div class="hero-content">
+    <div class="maiya-frame" aria-hidden="true">
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="discGlow" cx="50%" cy="42%" r="65%">
+            <stop offset="0%" stop-color="#fff2d2"/>
+            <stop offset="45%" stop-color="#f4a93b"/>
+            <stop offset="80%" stop-color="#e8720c"/>
+            <stop offset="100%" stop-color="#b23a2e"/>
+          </radialGradient>
+          <linearGradient id="sareeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b23a2e"/>
+            <stop offset="100%" stop-color="#7a2620"/>
+          </linearGradient>
+        </defs>
+
+        <!-- outer madhubani-style dotted ring -->
+        <g class="ring-outer">
+          <circle cx="150" cy="150" r="144" fill="none" stroke="#e8720c" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>
+          <circle cx="150" cy="150" r="134" fill="none" stroke="#f4a93b" stroke-width="1.5" opacity=".7"/>
+        </g>
+
+        <!-- sun disc -->
+        <circle cx="150" cy="150" r="122" fill="url(#discGlow)"/>
+
+        <!-- sun rays -->
+        <g stroke="#fff2d2" stroke-width="2.5" opacity=".85" stroke-linecap="round">
+          <line x1="150" y1="18" x2="150" y2="38"/>
+          <line x1="150" y1="262" x2="150" y2="282"/>
+          <line x1="18" y1="150" x2="38" y2="150"/>
+          <line x1="262" y1="150" x2="282" y2="150"/>
+          <line x1="52" y1="52" x2="66" y2="66"/>
+          <line x1="234" y1="234" x2="248" y2="248"/>
+          <line x1="52" y1="248" x2="66" y2="234"/>
+          <line x1="234" y1="66" x2="248" y2="52"/>
+        </g>
+
+        <!-- lotus motifs, madhubani style, left & right -->
+        <g fill="#7a2620" opacity=".85">
+          <path d="M62 208c8-14 24-18 34-8-14 2-24 10-34 8z"/>
+          <path d="M62 208c-2-16 8-30 22-32-6 13-8 25-22 32z"/>
+          <path d="M238 208c-8-14-24-18-34-8 14 2 24 10 34 8z"/>
+          <path d="M238 208c2-16-8-30-22-32 6 13 8 25 22 32z"/>
+        </g>
+
+        <!-- goddess silhouette: seated figure, folded hands, crown -->
+        <g>
+          <!-- halo behind head -->
+          <circle cx="150" cy="108" r="30" fill="#fff2d2" opacity=".55"/>
+          <!-- saree / body, seated -->
+          <path d="M150 128
+                   C 118 128, 96 156, 92 196
+                   C 90 214, 96 226, 108 230
+                   L 192 230
+                   C 204 226, 210 214, 208 196
+                   C 204 156, 182 128, 150 128 Z"
+                fill="url(#sareeGrad)"/>
+          <!-- saree pallu drape accent -->
+          <path d="M150 132 C 138 160, 138 200, 150 226 C 162 200, 162 160, 150 132 Z"
+                fill="#e8720c" opacity=".55"/>
+          <!-- neck -->
+          <rect x="141" y="112" width="18" height="18" rx="6" fill="#f4c68a"/>
+          <!-- head -->
+          <circle cx="150" cy="98" r="24" fill="#f7d5a0"/>
+          <!-- crown -->
+          <path d="M128 84 L136 66 L144 80 L150 62 L156 80 L164 66 L172 84 Z"
+                fill="#e8720c" stroke="#7a2620" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="150" cy="60" r="4" fill="#fff2d2"/>
+          <!-- bindi -->
+          <circle cx="150" cy="100" r="2.5" fill="#b23a2e"/>
+          <!-- folded praying hands at chest -->
+          <path d="M138 168 C 138 156, 146 150, 150 150 C 154 150, 162 156, 162 168
+                   C 162 176, 156 180, 150 180 C 144 180, 138 176, 138 168 Z"
+                fill="#f4c68a" stroke="#b23a2e" stroke-width="1"/>
+          <!-- small diya offering in hands -->
+          <ellipse cx="150" cy="146" rx="9" ry="4" fill="#b23a2e"/>
+          <path d="M150 138 C 147 132, 153 132, 150 138 Z" fill="#e8720c"/>
+        </g>
+
+        <!-- diyas floating along the base arc -->
+        <g fill="#e8720c">
+          <circle cx="96" cy="246" r="4"/>
+          <circle cx="204" cy="246" r="4"/>
+          <circle cx="76" cy="228" r="3"/>
+          <circle cx="224" cy="228" r="3"/>
+        </g>
+      </svg>
+    </div>
+    <div class="eyebrow">आस्था • सूर्य उपासना • लोकपर्व</div>
+    <h1>छठ महापर्व</h1>
+    <p class="sub">डूबते और उगते सूर्य को अर्घ्य — जल, धूप और श्रद्धा का चार दिवसीय महापर्व</p>
+  </div>
+  <div class="scroll-cue">↓ नीचे स्क्रॉल करें</div>
+</section>
+
+<section id="about">
+  <div class="section-head">
+    <div class="eyebrow">परिचय</div>
+    <h2>छठ माई की महिमा</h2>
+    <p>बिहार, झारखंड और पूर्वांचल की धरती से उपजा यह पर्व सूर्य देव और छठी मैया की आराधना का प्रतीक है — जहाँ भक्त निर्जला व्रत रखकर नदी या तालाब के किनारे खड़े होकर सूर्य को अर्घ्य देते हैं।</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-card">
+      <p>यह पर्व केवल पूजा नहीं, बल्कि प्रकृति, जल, सूर्य और जीवन के प्रति कृतज्ञता का उत्सव है। बांस की सूप-डलिया में मौसमी फल, ठेकुआ और गन्ना सजाकर घाट पर अर्पित किए जाते हैं।</p>
+      <p>चार दिनों तक चलने वाला यह अनुष्ठान अनुशासन, शुद्धता और सामूहिक श्रद्धा का प्रतीक है — जहाँ पूरा परिवार और मोहल्ला मिलकर घाट की सफाई और सजावट में जुटता है।</p>
+    </div>
+    <div class="about-card">
+      <p>महिलाएं संतान की दीर्घायु और परिवार की सुख-समृद्धि के लिए यह व्रत रखती हैं। सूर्यास्त और सूर्योदय — दोनों समय अर्घ्य देना इस पर्व को अनूठा बनाता है।</p>
+      <p>छठी मैया के गीत, ढोलक की थाप और घाट पर जलते दीयों की रोशनी — यही इस पर्व की असली पहचान है।</p>
+    </div>
+  </div>
+</section>
+
+<section id="rituals">
+  <div class="section-head">
+    <div class="eyebrow">चार दिवसीय अनुष्ठान</div>
+    <h2>व्रत के चार दिन</h2>
+    <p>छठ पूजा एक निश्चित क्रम में चार दिनों तक चलती है — हर दिन का अपना विधान और महत्व है।</p>
+  </div>
+  <div class="timeline">
+    <div class="ritual">
+      <div class="day">०१<small>पहला दिन</small></div>
+      <div><h3>नहाय खाय</h3><p>व्रती स्नान कर शुद्ध सात्विक भोजन ग्रहण करते हैं — कद्दू-भात इस दिन का पारंपरिक प्रसाद है। यहीं से चार दिनों के व्रत की शुरुआत होती है।</p></div>
+    </div>
+    <div class="ritual">
+      <div class="day">०२<small>दूसरा दिन</small></div>
+      <div><h3>खरना</h3><p>दिनभर के निर्जला व्रत के बाद शाम को गुड़ की खीर और रोटी का भोग लगाया जाता है। इसके बाद छत्तीस घंटे का निर्जला व्रत आरंभ होता है।</p></div>
+    </div>
+    <div class="ritual">
+      <div class="day">०३<small>तीसरा दिन</small></div>
+      <div><h3>संध्या अर्घ्य</h3><p>पूरा परिवार सूप में फल-प्रसाद सजाकर घाट पर जाता है और डूबते सूर्य को जल व दूध से अर्घ्य अर्पित करता है।</p></div>
+    </div>
+    <div class="ritual">
+      <div class="day">०४<small>चौथा दिन</small></div>
+      <div><h3>ऊषा अर्घ्य</h3><p>भोर होने से पहले घाट पर पहुँचकर उगते सूर्य को अर्घ्य दिया जाता है — इसी के साथ व्रत का पारण होता है और महापर्व संपन्न होता है।</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="song">
+  <div class="song-section">
+    <div class="eyebrow">छठी मैया के गीत</div>
+    <h2>सुनिए छठ का पावन गीत</h2>
+    <p>घाट की मिट्टी और गंगा की लहरों जैसी मिठास लिए यह पारंपरिक छठ गीत — भक्ति भाव से सुनें।</p>
+    <div class="player-wrap">
+      <iframe src="https://www.youtube-nocookie.com/embed/yEfWCUUUTDM" title="Chhath Geet" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="song-note">गीत: जय छठी मैया • स्वर: सोनू निगम, पवन सिंह व खुशबू जैन</p>
+    <p class="song-note">नहीं चल रहा? <a href="https://www.youtube.com/watch?v=yEfWCUUUTDM" target="_blank" style="color:var(--marigold);">YouTube पर सीधे सुनें</a></p>
+
+    <p class="song-note" style="margin-top:2rem; font-size:.95rem; color:var(--marigold);">और सुनिए छठी मैया के ये मधुर गीत 🎶</p>
+    <div class="songs-grid">
+      <a class="song-card" href="https://www.youtube.com/watch?v=6HiI7FTZaRs" target="_blank">
+        <img src="https://img.youtube.com/vi/6HiI7FTZaRs/hqdefault.jpg" alt="छठ पूजा गीत">
+        <div class="song-info"><strong>छठ पूजा गीत</strong><span>पारम्परिक Chhath Geet</span></div>
+      </a>
+      <a class="song-card" href="https://www.youtube.com/watch?v=Q3LKsByb9tQ" target="_blank">
+        <img src="https://img.youtube.com/vi/Q3LKsByb9tQ/hqdefault.jpg" alt="अरघ दीनानाथ">
+        <div class="song-info"><strong>अरघ दीनानाथ</strong><span>पारम्परिक छठ गीत</span></div>
+      </a>
+      <a class="song-card" href="https://www.youtube.com/watch?v=FTpyHsVJ8pk" target="_blank">
+        <img src="https://img.youtube.com/vi/FTpyHsVJ8pk/hqdefault.jpg" alt="पवन सिंह छठ गीत">
+        <div class="song-info"><strong>छठ पूजा गीत</strong><span>स्वर: पवन सिंह</span></div>
+      </a>
+      <a class="song-card" href="https://www.youtube.com/watch?v=8IC35ZFLpRs" target="_blank">
+        <img src="https://img.youtube.com/vi/8IC35ZFLpRs/hqdefault.jpg" alt="टॉप छठ गीत">
+        <div class="song-info"><strong>टॉप १० छठ गीत</strong><span>पारम्परिक नॉनस्टॉप</span></div>
+      </a>
+      <a class="song-card" href="https://www.youtube.com/watch?v=Rn329k0HGEc" target="_blank">
+        <img src="https://img.youtube.com/vi/Rn329k0HGEc/hqdefault.jpg" alt="छठ गीत लाइव">
+        <div class="song-info"><strong>पारम्परिक छठ गीत</strong><span>लाइव संग्रह</span></div>
+      </a>
+      <a class="song-card" href="https://www.youtube.com/watch?v=5PYxhwoiQvA" target="_blank">
+        <img src="https://img.youtube.com/vi/5PYxhwoiQvA/hqdefault.jpg" alt="खरना स्पेशल गीत">
+        <div class="song-info"><strong>खरना स्पेशल गीत</strong><span>स्वर: कल्पना, अनु दुबे</span></div>
+      </a>
+      <a class="song-card" href="https://www.youtube.com/watch?v=C5FJlZXQcKY" target="_blank">
+        <img src="https://img.youtube.com/vi/C5FJlZXQcKY/hqdefault.jpg" alt="चनानी ताने चलले">
+        <div class="song-info"><strong>चनानी ताने चलले</strong><span>छठ पूजा स्पेशल गीत</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="prasad">
+  <div class="section-head">
+    <div class="eyebrow">प्रसाद व सामग्री</div>
+    <h2>घाट की डलिया में</h2>
+  </div>
+  <div class="prasad-grid">
+    <div class="prasad-card">
+      <div class="glyph">🥮</div>
+      <h3>ठेकुआ</h3>
+      <p>गेहूं के आटे और गुड़ से बना यह प्रसाद छठ पूजा की पहचान है, जो शुद्ध घी में तला जाता है।</p>
+    </div>
+    <div class="prasad-card">
+      <div class="glyph">🎋</div>
+      <h3>सूप और डलिया</h3>
+      <p>बांस से बनी सूप में फल और प्रसाद सजाकर घाट पर अर्घ्य के लिए ले जाया जाता है।</p>
+    </div>
+    <div class="prasad-card">
+      <div class="glyph">🪔</div>
+      <h3>दीप और अगरबत्ती</h3>
+      <p>घाट को दीयों की रोशनी से सजाया जाता है, जो श्रद्धा और आस्था का प्रतीक है।</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="display">छठी मैया की जय</span>
+  सूर्य देव और छठी मैया के आशीर्वाद से आपका जीवन सुख, समृद्धि और स्वास्थ्य से परिपूर्ण हो।
+</footer>
+
+<script>
+  const starsWrap = document.getElementById('stars');
+  for(let i=0;i<60;i++){
+    const s = document.createElement('span');
+    s.style.left = Math.random()*100+'%';
+    s.style.top = Math.random()*100+'%';
+    s.style.animationDelay = (Math.random()*3)+'s';
+    starsWrap.appendChild(s);
+  }
+  const diyaWrap = document.getElementById('diyas');
+  const positions = [8,20,34,48,62,76,90];
+  positions.forEach((p,i)=>{
+    const d = document.createElement('div');
+    d.className='diya';
+    d.textContent='🪔';
+    d.style.left = p+'%';
+    d.style.animationDelay = (i*0.4)+'s';
+    diyaWrap.appendChild(d);
+  });
+</script>
+
+</body>
+</html>
